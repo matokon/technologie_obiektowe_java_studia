@@ -1,13 +1,16 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import model.Currency;
+import source.NbpDownloader;
+import java.math.BigDecimal;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
+void main() throws Exception {
+    Currency usd = new Currency("USD", "dolar amerykański", 1, new BigDecimal("4.05"));
+    Currency jpy = new Currency("JPY", "jen japoński", 100, new BigDecimal("2.65"));
+
+    NbpDownloader nbpDownloader = new NbpDownloader();
+    byte[] data = nbpDownloader.download();
+    String text = new String(data, Charset.forName("ISO-8859-2"));
+    IO.println(text);
+//    IO.println(jpy);
+
+
 }
