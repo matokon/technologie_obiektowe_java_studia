@@ -5,22 +5,49 @@ import source.NbpRateProvider;
 import converter.CurrencyConverter;
 import java.math.BigDecimal;
 
-void main() throws Exception {
+void main() {
     RateProvider provider = new NbpRateProvider();
-    CurrencyTable table = provider.loadRates();
+    CurrencyTable table;
+    try {
+        table = provider.loadRates();
+    } catch (Exception e) {
+        IO.println("Nie udało się pobrać kursów z NBP: " + e.getMessage());
+        return;
+    }
 
     IO.println("Tabela " + table.getTableNumber() + " z dnia " + table.getPublicationDate());
-    IO.println(table.getAll());
+    for (Currency currency : table.getAll()) {
+        IO.println(currency);
+    }
     IO.println("Liczba walut: " + table.getAll().size());
 
     IO.println("--------------------------------------------------------------------------------------------");
 
     CurrencyConverter converter = new CurrencyConverter();
-    Currency usd1 = table.findByCode("USD");
-    Currency pln1 = table.findByCode("PLN");
-    BigDecimal amount = new BigDecimal("100");
 
-    BigDecimal result = converter.convert(amount, usd1, pln1);
+    while (true) {
+        String input = IO.readln("Kwota (q = wyjście): ");
+        if (input == null || input.trim().equalsIgnoreCase("q")) {
+            break;
+        }
 
-    IO.println("100 usd to " + result + " pln");
+        try {
+            BigDecimal amount = parseAmount(input);
+            Currency from = table.findByCode(IO.readln("Z waluty: "));
+            Currency to = table.findByCode(IO.readln("Na walutę: "));
+
+            BigDecimal result = converter.convert(amount, from, to);
+            IO.println(amount + " " + from.getCode() + " = " + result + " " + to.getCode());
+        } catch (IllegalArgumentException e) {
+            IO.println("Błąd: " + e.getMessage());
+        }
+    }
+}
+
+BigDecimal parseAmount(String text) {
+    try {
+        return new BigDecimal(text.trim().replace(',', '.'));
+    } catch (NumberFormatException e) {
+        throw new IllegalArgumentException("To nie jest poprawna kwota: " + text);
+    }
 }
