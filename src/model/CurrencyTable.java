@@ -19,12 +19,15 @@ public class CurrencyTable {
     }
 
     public Currency findByCode(String code) {
+        if (code == null || code.isBlank()) {
+            throw new IllegalArgumentException("Nie podano kodu waluty");
+        }
         for (Currency currency : currencies) {
-            if (currency.getCode().equalsIgnoreCase(code)) {
+            if (currency.getCode().equalsIgnoreCase(code.trim())) {
                 return currency;
             }
         }
-        return null;
+        throw new IllegalArgumentException("Nieznana waluta: " + code);
     }
 
     public List<Currency> getAll() {
