@@ -1,0 +1,19 @@
+package converter;
+
+import model.Currency;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class CurrencyConverter {
+
+    public BigDecimal convert(BigDecimal amount, Currency from, Currency to) {
+        BigDecimal amountInPln = amount
+                .multiply(from.getRate())
+                .divide(BigDecimal.valueOf(from.getMultiplier()), 10, RoundingMode.HALF_UP);
+
+        return amountInPln
+                .multiply(BigDecimal.valueOf(to.getMultiplier()))
+                .divide(to.getRate(), 2, RoundingMode.HALF_UP);
+    }
+}
