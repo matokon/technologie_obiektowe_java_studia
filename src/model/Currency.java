@@ -23,6 +23,6 @@ public class Currency {
 
     @Override
     public String toString() {
-        return code + " (huj" + name + "huj): " + multiplier + " = " + rate + " zł";
+        return code + " (" + name + "): " + multiplier + " = " + rate + " zł";
     }
 }
