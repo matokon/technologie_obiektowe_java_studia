@@ -1,18 +1,40 @@
 import model.Currency;
 import model.CurrencyTable;
+import source.FileRateProvider;
 import source.RateProvider;
 import source.NbpRateProvider;
 import converter.CurrencyConverter;
 import java.math.BigDecimal;
 
 void main() {
-    RateProvider provider = new NbpRateProvider();
     CurrencyTable table;
-    try {
-        table = provider.loadRates();
-    } catch (Exception e) {
-        IO.println("Nie udało się pobrać kursów z NBP: " + e.getMessage());
-        return;
+
+    while (true) {
+        String input = IO.readln("Z czego wczytać dane (N = NBP / P = plik / q = wyjście) ");
+
+        if (input == null || input.trim().equalsIgnoreCase("q")) {
+            return;
+        } else if (input.trim().equalsIgnoreCase("N")) {
+            try {
+                RateProvider provider = new NbpRateProvider();
+                table = provider.loadRates();
+                break;
+            } catch (Exception e) {
+                IO.println("Nie udało się pobrać kursów z NBP: " + e.getMessage());
+                return;
+            }
+        } else if (input.trim().equalsIgnoreCase("P")) {
+            try {
+                RateProvider provider = new FileRateProvider();
+                table = provider.loadRates();
+                break;
+            } catch (Exception e) {
+                IO.println("Nie udało się pobrać kursów z pliku: " + e.getMessage());
+                return;
+            }
+        } else {
+            IO.println("Niepoprawny znak");
+        }
     }
 
     IO.println("Tabela " + table.getTableNumber() + " z dnia " + table.getPublicationDate());
