@@ -3,7 +3,7 @@ package listener;
 import converter.ConversionListener;
 import converter.ConversionResult;
 
-// obserwator wypisuje wynik każdego przeliczenia na ekran.
+// obserwator - wypisuje wynik
 public class ConsoleResultPrinter implements ConversionListener {
 
     @Override

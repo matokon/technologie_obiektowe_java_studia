@@ -7,8 +7,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
-// Wzorzec obserwator CurrencyConverter jest obiektem obserwowanym.
-// Trzyma listę obserwatorów i powiadamia ich po każdym przeliczeniu.
+// obserwowany - powiadamia obserwatorów po przeliczeniu
 public class CurrencyConverter {
 
     private final List<ConversionListener> listeners = new ArrayList<>();

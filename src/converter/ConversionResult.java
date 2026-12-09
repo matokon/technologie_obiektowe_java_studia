@@ -4,7 +4,7 @@ import model.Currency;
 
 import java.math.BigDecimal;
 
-// dane o jednym wykonanym przeliczeniu dostaje każdy obserwator
+// wynik jednego przeliczenia
 public record ConversionResult(BigDecimal amount, Currency from, Currency to, BigDecimal result) {
 
     @Override

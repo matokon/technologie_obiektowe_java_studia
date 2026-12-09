@@ -6,7 +6,7 @@ import converter.ConversionResult;
 import java.util.ArrayList;
 import java.util.List;
 
-// obserwator  zapamiętuje wszystkie przeliczenia
+// obserwator - zapisuje historię
 public class ConversionHistory implements ConversionListener {
 
     private final List<ConversionResult> history = new ArrayList<>();

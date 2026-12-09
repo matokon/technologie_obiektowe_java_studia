@@ -6,7 +6,7 @@ import source.NbpRateProvider;
 import converter.CurrencyConverter;
 import listener.ConsoleResultPrinter;
 import listener.ConversionHistory;
-import java.math.BigDecimal;
+import session.ConversionSession;
 
 void main() {
     CurrencyTable table;
@@ -40,7 +40,7 @@ void main() {
     }
 
     IO.println("Tabela " + table.getTableNumber() + " z dnia " + table.getPublicationDate());
-    // iterator: for-each sam wywołuje table.iterator()
+    // iterator - przechodzimy po walutach
     for (Currency currency : table) {
         IO.println(currency);
     }
@@ -50,36 +50,16 @@ void main() {
 
     CurrencyConverter converter = new CurrencyConverter();
 
-    // obserwator: rejestrujemy obiekty, które konwerter powiadomi po każdym przeliczeniu
+    // obserwator - dodajemy obserwatorów do konwertera
     ConversionHistory history = new ConversionHistory();
     converter.addListener(new ConsoleResultPrinter());
     converter.addListener(history);
 
-    while (true) {
-        String input = IO.readln("Kwota (q = wyjście): ");
-        if (input == null || input.trim().equalsIgnoreCase("q")) {
-            break;
-        }
-
-        try {
-            BigDecimal amount = parseAmount(input);
-            Currency from = table.findByCode(IO.readln("Z waluty: "));
-            Currency to = table.findByCode(IO.readln("Na walutę: "));
-
-            // wynik wypisze obserwator ConsoleResultPrinter, więc tu już go nie wypisujemy
-            converter.convert(amount, from, to);
-        } catch (IllegalArgumentException e) {
-            IO.println("Błąd: " + e.getMessage());
-        }
+    // stan - sesja sama wie, o co zapytać
+    ConversionSession session = new ConversionSession(table, converter);
+    while (!session.isFinished()) {
+        session.handle(IO.readln(session.prompt()));
     }
 
     history.printSummary();
-}
-
-BigDecimal parseAmount(String text) {
-    try {
-        return new BigDecimal(text.trim().replace(',', '.'));
-    } catch (NumberFormatException e) {
-        throw new IllegalArgumentException("To nie jest poprawna kwota: " + text);
-    }
 }
