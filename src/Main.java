@@ -4,6 +4,8 @@ import source.FileRateProvider;
 import source.RateProvider;
 import source.NbpRateProvider;
 import converter.CurrencyConverter;
+import listener.ConsoleResultPrinter;
+import listener.ConversionHistory;
 import java.math.BigDecimal;
 
 void main() {
@@ -48,6 +50,11 @@ void main() {
 
     CurrencyConverter converter = new CurrencyConverter();
 
+    // obserwator: rejestrujemy obiekty, które konwerter powiadomi po każdym przeliczeniu
+    ConversionHistory history = new ConversionHistory();
+    converter.addListener(new ConsoleResultPrinter());
+    converter.addListener(history);
+
     while (true) {
         String input = IO.readln("Kwota (q = wyjście): ");
         if (input == null || input.trim().equalsIgnoreCase("q")) {
@@ -59,12 +66,14 @@ void main() {
             Currency from = table.findByCode(IO.readln("Z waluty: "));
             Currency to = table.findByCode(IO.readln("Na walutę: "));
 
-            BigDecimal result = converter.convert(amount, from, to);
-            IO.println(amount + " " + from.getCode() + " = " + result + " " + to.getCode());
+            // wynik wypisze obserwator ConsoleResultPrinter, więc tu już go nie wypisujemy
+            converter.convert(amount, from, to);
         } catch (IllegalArgumentException e) {
             IO.println("Błąd: " + e.getMessage());
         }
     }
+
+    history.printSummary();
 }
 
 BigDecimal parseAmount(String text) {
