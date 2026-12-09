@@ -1,9 +1,10 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
-public class CurrencyTable {
+public class CurrencyTable implements Iterable<Currency> {
 
     private final String tableNumber;
     private final String publicationDate;
@@ -22,7 +23,7 @@ public class CurrencyTable {
         if (code == null || code.isBlank()) {
             throw new IllegalArgumentException("Nie podano kodu waluty");
         }
-        for (Currency currency : currencies) {
+        for (Currency currency : this) {
             if (currency.getCode().equalsIgnoreCase(code.trim())) {
                 return currency;
             }
@@ -30,10 +31,12 @@ public class CurrencyTable {
         throw new IllegalArgumentException("Nieznana waluta: " + code);
     }
 
-    public List<Currency> getAll() {
-        return List.copyOf(currencies);
+    @Override
+    public Iterator<Currency> iterator() {
+        return new CurrencyIterator(currencies);
     }
 
-    public String getTableNumber()     { return tableNumber; }
+    public int size()                  { return currencies.size(); }
+    public String getTableNumber()    { return tableNumber; }
     public String getPublicationDate() { return publicationDate; }
 }

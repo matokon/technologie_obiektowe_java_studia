@@ -16,10 +16,11 @@ void main() {
     }
 
     IO.println("Tabela " + table.getTableNumber() + " z dnia " + table.getPublicationDate());
-    for (Currency currency : table.getAll()) {
+    // iterator: for-each sam wywołuje table.iterator()
+    for (Currency currency : table) {
         IO.println(currency);
     }
-    IO.println("Liczba walut: " + table.getAll().size());
+    IO.println("Liczba walut: " + table.size());
 
     IO.println("--------------------------------------------------------------------------------------------");
 
